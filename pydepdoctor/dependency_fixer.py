@@ -31,6 +31,7 @@ def fix_dependencies(api_key: str) -> None:
             return
         
         log_warning("Installation failed. Analyzing errors...")
+        print_panel(output[-2000:], title="Pip Error Output (Truncated)", style="red")
         
         # Read current requirements
         try:
@@ -52,9 +53,20 @@ def fix_dependencies(api_key: str) -> None:
         try:
             with open(REQUIREMENTS_FILE, "w") as f:
                 f.write(fixed_requirements)
+            
+            # Simple diff summary
+            old_lines = set(current_requirements.splitlines())
+            new_lines = set(fixed_requirements.splitlines())
+            
+            added = new_lines - old_lines
+            removed = old_lines - new_lines
+            
+            if added:
+                print_panel("\n".join(added), title="Proposed Changes", style="yellow")
+            
             log_info(f"Updated {REQUIREMENTS_FILE} with proposed fix.")
         except Exception as e:
             log_error(f"Failed to write to {REQUIREMENTS_FILE}: {e}")
             return
             
-    print_panel(f"Failed to fix dependencies after {MAX_ATTEMPTS} attempts.", title="Failure", style="red")
+    print_panel(f"Failed to fix dependencies after {MAX_ATTEMPTS} attempts. Re-run pydepdoctor fix", title="Failure", style="red")

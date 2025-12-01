@@ -1,6 +1,5 @@
 from rich.console import Console
 from rich.panel import Panel
-Remove-Item -Recurse -Force dist, build, *.egg-info
 from rich.status import Status
 from typing import Optional, ContextManager
 

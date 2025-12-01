@@ -43,7 +43,8 @@ class GeminiClient:
         2. Fix the version specifiers in `requirements.txt` to resolve the conflicts.
         3. **DO NOT** add any new packages. Only modify versions of existing packages.
         4. **DO NOT** remove packages unless they are strictly incompatible and cannot be resolved (try to keep them if possible).
-        5. Return **ONLY** the content of the corrected `requirements.txt`. Do not include any markdown formatting (like ```), explanations, or extra text. Just the raw file content.
+        5. For every line you change, append a comment explaining the change, e.g., `numpy==1.22.0  # FIXED: was 1.21.0`.
+        6. Return **ONLY** the content of the corrected `requirements.txt`. Do not include any markdown formatting (like ```), explanations, or extra text. Just the raw file content.
         """
         
         try:
